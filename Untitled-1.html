@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Place Finder</title>
+
+<style>
+body{
+font-family: Arial;
+text-align:center;
+margin-top:100px;
+background:#f0f0f0;
+}
+
+input{
+padding:10px;
+width:200px;
+}
+
+button{
+padding:10px;
+cursor:pointer;
+}
+
+#result{
+margin-top:20px;
+font-size:18px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🌍 Place Information Finder</h1>
+
+<input id="place" placeholder="Enter a country">
+<button onclick="searchPlace()">Search</button>
+
+<div id="result"></div>
+
+<script>
+
+async function searchPlace(){
+
+let place = document.getElementById("place").value;
+
+let url = "https://restcountries.com/v3.1/name/" + place;
+
+try{
+
+let response = await fetch(url);
+let data = await response.json();
+
+let country = data[0];
+
+document.getElementById("result").innerHTML = `
+<h2>${country.name.common}</h2>
+<p>Capital: ${country.capital}</p>
+<p>Population: ${country.population}</p>
+<p>Region: ${country.region}</p>
+<img src="${country.flags.png}" width="200">
+`;
+
+}
+
+catch{
+
+document.getElementById("result").innerHTML="Place not found";
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
